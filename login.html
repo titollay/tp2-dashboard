@@ -1,29 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/style.css" />
-    <script defer src="js/validation.js"></script>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — Suivi des étudiants</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validation.js" defer></script>
   </head>
   <body>
-    <form id="connexion" action="/register.html" novalidate>
-      <label for="email">Email :</label>
-      <input
-        type="email"
-        id="email"
-        placeholder="Saisir votre email"
-        required
-        autocomplete="email"
-      />
+    <main class="auth">
+      <form class="form" id="connexion" action="dashboard.html" novalidate>
+        <h1 class="form__title">Connexion</h1>
 
-      <small class="erreur" id="err-email"></small>
-      <br />
-      <label for="pass">Password</label>
-      <input type="password" id="pass" placeholder="Votre password" required />
-      <br />
-      <input type="submit" value="Se connecter" />
-    </form>
+        <div class="form__group">
+          <label class="form__label" for="email">E-mail</label>
+          <input
+            class="form__input"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="nom@exemple.com"
+            aria-describedby="err-email"
+            required
+          >
+          <small class="erreur form__error" id="err-email"></small>
+        </div>
+
+        <div class="form__group">
+          <label class="form__label" for="pass">Mot de passe</label>
+          <input
+            class="form__input"
+            id="pass"
+            name="pass"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Votre mot de passe"
+            aria-describedby="err-pass"
+            required
+          >
+          <small class="erreur form__error" id="err-pass"></small>
+        </div>
+
+        <button class="form__button" type="submit">Se connecter</button>
+
+        <p class="form__link">
+          Pas encore de compte ? <a href="register.html">S'inscrire</a>
+        </p>
+      </form>
+    </main>
   </body>
 </html>
