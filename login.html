@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/validation.js"></script>
+    <title>Login</title>
+  </head>
+  <body>
+    <form id="connexion" action="/register.html" novalidate>
+      <label for="email">Email :</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Saisir votre email"
+        required
+        autocomplete="email"
+      />
+
+      <small class="erreur" id="err-email"></small>
+      <br />
+      <label for="pass">Password</label>
+      <input type="password" id="pass" placeholder="Votre password" required />
+      <br />
+      <input type="submit" value="Se connecter" />
+    </form>
+  </body>
+</html>

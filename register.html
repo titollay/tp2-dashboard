@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/validation.js"></script>
+    <title>Register</title>
+  </head>
+  <body>
+    <form id="inscription" action="login.html" method="post" novalidate>
+      <label for="nom">Nom :</label>
+      <input
+        type="text"
+        id="nom"
+        placeholder="Saisir votre nom"
+        required
+        autocomplete="nom"
+      />
+      <br />
+      <label for="email">Email :</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Saisir votre email"
+        required
+        autocomplete="email"
+      />
+      <small class="erreur" id="err-email"></small>
+      <br />
+      <label for="pass">Password</label>
+      <input
+        type="password"
+        minlength="8"
+        id="pass"
+        placeholder="Votre password"
+        required
+      />
+      <br />
+      <small class="erreur" id="err-pass"></small>
+      <button type="button" onclick="submitRegistre()">Confirmer</button>
+    </form>
+  </body>
+</html>
