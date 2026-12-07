@@ -1,11 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/style.css" />
-    <script defer src="js/dashboard.js"></script>
-    <title>Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord — Suivi des étudiants</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
   </head>
-  <body></body>
+  <body>
+    <header class="header">
+      <h1 class="header__title">Suivi des étudiants</h1>
+      <div class="header__actions">
+        <button
+          type="button"
+          class="header__theme-btn"
+          id="theme-toggle"
+          aria-pressed="false"
+        >
+          Thème sombre
+        </button>
+        <a href="login.html" class="header__logout">Déconnexion</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="#" class="nav__link nav__link--active" aria-current="page">Tableau de bord</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">Étudiants</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">Cours</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">TP</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">Paramètres</a>
+          </li>
+        </ul>
+      </nav>
+
+      <main class="main">
+        <section class="stats" aria-label="Statistiques générales">
+          <article class="stat-card">
+            <h2 class="stat-card__title">Étudiants</h2>
+            <p class="stat-card__value">124</p>
+          </article>
+          <article class="stat-card">
+            <h2 class="stat-card__title">Présence</h2>
+            <p class="stat-card__value">92 %</p>
+          </article>
+          <article class="stat-card">
+            <h2 class="stat-card__title">Moyenne</h2>
+            <p class="stat-card__value">13,4</p>
+          </article>
+          <article class="stat-card">
+            <h2 class="stat-card__title">TP rendus</h2>
+            <p class="stat-card__value">87 %</p>
+          </article>
+        </section>
+
+        <section class="graphs" aria-label="Graphiques de suivi">
+          <article class="graph-card">
+            <h2 class="graph-card__title">Inscriptions par mois</h2>
+            <div class="graphique">
+              <canvas
+                id="graph-inscriptions"
+                role="img"
+                aria-label="Courbe des inscriptions par mois de septembre à décembre"
+              ></canvas>
+            </div>
+          </article>
+          <article class="graph-card">
+            <h2 class="graph-card__title">Répartition par filière</h2>
+            <div class="graphique">
+              <canvas
+                id="graph-filiere"
+                role="img"
+                aria-label="Graphique en anneau de la répartition des étudiants par filière"
+              ></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="table-section" aria-label="Dernières inscriptions">
+          <h2 class="table-section__title">Dernières inscriptions</h2>
+          <div class="table-section__wrapper">
+            <table class="table">
+              <caption>Les 5 dernières inscriptions d'étudiants</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nom</th>
+                  <th scope="col">E-mail</th>
+                  <th scope="col">Filière</th>
+                  <th scope="col">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dupont Jean</td>
+                  <td>jean.dupont@email.com</td>
+                  <td>Informatique</td>
+                  <td>01/12/2026</td>
+                </tr>
+                <tr>
+                  <td>Martin Sophie</td>
+                  <td>sophie.martin@email.com</td>
+                  <td>Mathématiques</td>
+                  <td>30/11/2026</td>
+                </tr>
+                <tr>
+                  <td>Bernard Pierre</td>
+                  <td>pierre.bernard@email.com</td>
+                  <td>Physique</td>
+                  <td>29/11/2026</td>
+                </tr>
+                <tr>
+                  <td>Petit Marie</td>
+                  <td>marie.petit@email.com</td>
+                  <td>Chimie</td>
+                  <td>28/11/2026</td>
+                </tr>
+                <tr>
+                  <td>Robert Lucas</td>
+                  <td>lucas.robert@email.com</td>
+                  <td>Informatique</td>
+                  <td>27/11/2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
 </html>
